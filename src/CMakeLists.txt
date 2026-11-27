@@ -138,9 +138,11 @@ rock_library(ManipulationClickHandler
     SOURCES
     modules/ManipulationClickHandler/ManipulationClickHandler.cpp
     modules/ManipulationClickHandler/TranslateRotateDragger.cpp
+    modules/ManipulationClickHandler/BoxSelectionDragger.cpp
     HEADERS
     modules/ManipulationClickHandler/ManipulationClickHandler.h
     modules/ManipulationClickHandler/TranslateRotateDragger.h
+    modules/ManipulationClickHandler/BoxSelectionDragger.h
     DEPS osgViz PrimitivesFactory)
 
     

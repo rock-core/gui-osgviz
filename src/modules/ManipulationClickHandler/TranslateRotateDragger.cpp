@@ -9,7 +9,6 @@
 #include <osg/Quat>
 #include <osgManipulator/TranslatePlaneDragger>
 #include <osgManipulator/RotateCylinderDragger>
-#include <osgManipulator/Projector>
 
 using namespace osgManipulator;
 
@@ -19,21 +18,25 @@ namespace osgviz
 
     TranslateRotateDragger::TranslateRotateDragger()
     {
-        projector = new CylinderPlaneProjector();
-
+        // a plane for each face of the box
         for (int i=0; i<6; ++i)
         {
             planeDraggers.push_back(new TranslatePlaneDragger());
             addChild(planeDraggers[i].get());
             addDragger(planeDraggers[i].get());
-
-            rotatateDraggers.push_back(new RotateCylinderDragger());
-            addChild(rotatateDraggers[i].get());
-            addDragger(rotatateDraggers[i].get());
+        }
+        // a ring for each axis
+        for (int i=0; i<3; ++i)
+        {
+            rotateDraggers.push_back(new RotateCylinderDragger());
+            addChild(rotateDraggers[i].get());
+            addDragger(rotateDraggers[i].get());
         }
 
         addChild(osgviz::AxesNode::create());   
         resetPosition();
+        // not a no-op: CompositeDragger::addDragger() does not make this the parent of the parts, this does,
+        // and the parts send their motion to their parent dragger (without it nothing moves)
         setParentDragger(getParentDragger());
     }
 
@@ -45,8 +48,8 @@ namespace osgviz
     {
         for (unsigned int i = 0; i < planeDraggers.size(); ++i)
             planeDraggers[i]->setupDefaultGeometry();
-        for(unsigned int i = 0; i < rotatateDraggers.size(); ++i)
-            setupCylinderDefaultGeometry(rotatateDraggers[i].get());
+        for(unsigned int i = 0; i < rotateDraggers.size(); ++i)
+            setupCylinderDefaultGeometry(rotateDraggers[i].get());
     }
 
     void TranslateRotateDragger::resetPosition()
@@ -80,20 +83,20 @@ namespace osgviz
         // Rotate X-axis dragger appropriately.
         {
             osg::Quat rotation; rotation.makeRotate(osg::Vec3(0.0f, 0.0f, 1.0f), osg::Vec3(1.0f, 0.0f, 0.0f));
-            rotatateDraggers[0]->setMatrix(osg::Matrix(rotation));
+            rotateDraggers[0]->setMatrix(osg::Matrix(rotation));
         }
 
         // Rotate Y-axis dragger appropriately.
         {
             osg::Quat rotation; rotation.makeRotate(osg::Vec3(0.0f, 0.0f, 1.0f), osg::Vec3(0.0f, 1.0f, 0.0f));
-            rotatateDraggers[1]->setMatrix(osg::Matrix(rotation));
+            rotateDraggers[1]->setMatrix(osg::Matrix(rotation));
         }
-        //Z-axis dragger is already rotated correctly b y default
+        //Z-axis dragger is already rotated correctly by default
 
         // Send different colors for each dragger.
-        rotatateDraggers[0]->setColor(osg::Vec4(1.0f,0.0f,0.0f,1.0f));
-        rotatateDraggers[1]->setColor(osg::Vec4(0.0f,1.0f,0.0f,1.0f));
-        rotatateDraggers[2]->setColor(osg::Vec4(0.0f,0.0f,1.0f,1.0f));
+        rotateDraggers[0]->setColor(osg::Vec4(1.0f,0.0f,0.0f,1.0f));
+        rotateDraggers[1]->setColor(osg::Vec4(0.0f,1.0f,0.0f,1.0f));
+        rotateDraggers[2]->setColor(osg::Vec4(0.0f,0.0f,1.0f,1.0f));
     }
 
     void TranslateRotateDragger::setupCylinderDefaultGeometry(RotateCylinderDragger* dragger) const

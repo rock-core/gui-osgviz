@@ -4,13 +4,12 @@
 
 #include "../../../../Object.h"
 
-namespace osgManipulator
-{
-    class CylinderPlaneProjector;
-}
-
 namespace osgviz {
 
+    /**
+     * @brief a ring around the z axis: a short tube (height along z) with a wall of the given thickness
+     * @details used as the handle of rotation draggers; each surface faces outward, so it is lit from where it is seen
+     */
     class RingNode : public osgviz::Object{
     public:
         RingNode(const float radius, const float height, const float thickness);
@@ -19,9 +18,8 @@ namespace osgviz {
 
 
     private:
-        osg::ref_ptr<osg::Geode> geode; 
-        osg::ref_ptr<osgManipulator::CylinderPlaneProjector> projector;
+        osg::ref_ptr<osg::Geode> geode;
     };
 
-} 
+}
 

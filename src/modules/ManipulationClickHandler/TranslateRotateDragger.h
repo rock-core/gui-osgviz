@@ -1,5 +1,5 @@
-#ifndef GUI_OSGVIZ_OSGVIZ_SRC_WINDOWS_EVENTHANDLERS_TRANSLATE_BOX_DRAGGER_H_
-#define GUI_OSGVIZ_OSGVIZ_SRC_WINDOWS_EVENTHANDLERS_TRANSLATE_BOX_DRAGGER_H_
+#ifndef GUI_OSGVIZ_OSGVIZ_MODULES_MANIPULATION_CLICK_HANDLER_TRANSLATE_ROTATE_DRAGGER_H_
+#define GUI_OSGVIZ_OSGVIZ_MODULES_MANIPULATION_CLICK_HANDLER_TRANSLATE_ROTATE_DRAGGER_H_
 
 #include <osgManipulator/Dragger>
 #include <osgManipulator/Export>
@@ -8,12 +8,15 @@ namespace osgManipulator
 {
     class RotateCylinderDragger;
     class TranslatePlaneDragger;
-    class CylinderPlaneProjector;
 }
 
-namespace osgviz 
+namespace osgviz
 {
-    /**A translation dragger that draws 4 planes around the object */
+    /**
+     * A dragger that moves and turns an object: 6 planes, the faces of a unit box around the object, move it
+     * in their plane (middle button: along their normal), 3 rings turn it around its x (red), y (green) and
+     * z (blue) axis.
+     */
     class TranslateRotateDragger : public osgManipulator::CompositeDragger
     {
     public:
@@ -31,14 +34,12 @@ namespace osgviz
     private:
 
         /** initializes the default geometry of @p dragger.
-        *  This method exists because RotateCylinderDragger::setupDefaultGeometry() 
+        *  This method exists because RotateCylinderDragger::setupDefaultGeometry()
         *  does not have any parameters to adjust the thickness etc. of the dragger*/
         void setupCylinderDefaultGeometry(osgManipulator::RotateCylinderDragger* dragger) const;
 
-        std::vector<osg::ref_ptr<osgManipulator::RotateCylinderDragger> > rotatateDraggers;
-        std::vector< osg::ref_ptr<osgManipulator::TranslatePlaneDragger > > planeDraggers;
-        //FIXME not sure if I have to keep the projector around after creating the cylinder
-        osg::ref_ptr<osgManipulator::CylinderPlaneProjector> projector; //needed to create the rotation draggers
+        std::vector<osg::ref_ptr<osgManipulator::RotateCylinderDragger> > rotateDraggers;   // x, y, z
+        std::vector<osg::ref_ptr<osgManipulator::TranslatePlaneDragger> > planeDraggers;   // +y, -y, -z, +z, -x, +x
     };
 }
 
